@@ -1,0 +1,888 @@
+/* ==========================================
+   STYLES POUR LE COMPOSANT UserList
+   Description: Styles féministes modernes avec gradients
+   Thème: Rose, Bordeaux et Or - Couleurs empowering
+   ========================================== */
+
+/* ==========================================
+   CONTENEUR PRINCIPAL - .user-list-container
+   ========================================== */
+
+/* Conteneur principal qui enveloppe tout le contenu */
+.user-list-container {
+  /* Espacement interne: 40px haut/bas, 20px gauche/droite */
+  padding: 40px 20px;
+  
+  /* Gradient de couleurs féministes: rose -> bordeaux -> or */
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+  
+  /* Hauteur minimale: prend toute la hauteur de la fenêtre */
+  min-height: 100vh;
+  
+  /* Police de caractères moderne */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Position relative pour les enfants en z-index */
+  position: relative;
+}
+
+/* Pseudo-élément ::before pour ajouter un effet de dégradé radial */
+.user-list-container::before {
+  /* Crée le contenu du pseudo-élément (vide mais visible) */
+  content: '';
+  
+  /* Position fixe pour rester sur place lors du scroll */
+  position: fixed;
+  
+  /* Couvre tout l'écran */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  
+  /* Deux dégradés radiaux pour un effet organique */
+  background: radial-gradient(circle at 20% 50%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(244, 181, 0, 0.1) 0%, transparent 50%);
+  
+  /* Ne pas bloquer les clics sur les éléments */
+  pointer-events: none;
+  
+  /* Placer en arrière-plan */
+  z-index: 0;
+}
+
+/* Tous les enfants directs du conteneur sont en avant-plan */
+.user-list-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   SECTION EN-TÊTE - .header-section
+   ========================================== */
+
+/* Section qui contient le titre et le compteur */
+.header-section {
+  /* Centre le texte horizontalement */
+  text-align: center;
+  
+  /* Espacement en bas pour éloigner la grille */
+  margin-bottom: 50px;
+  
+  /* Animation d'apparition fluide du haut */
+  animation: fadeInDown 0.6s ease-in;
+}
+
+/* Titre principal h1 */
+.user-list-container h1 {
+  /* Couleur blanche pour contraste */
+  color: white;
+  
+  /* Grande taille pour impact visuel */
+  font-size: 3rem;
+  
+  /* Pas d'espacement par défaut */
+  margin: 0;
+  
+  /* Ombre pour la profondeur et la lisibilité */
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  
+  /* Police très gras pour l'emphase féministe */
+  font-weight: 800;
+  
+  /* Espacement entre les lettres pour plus d'impact */
+  letter-spacing: 1px;
+}
+
+/* Compteur d'utilisateurs */
+.user-count {
+  /* Couleur blanche semi-transparent */
+  color: rgba(255, 255, 255, 0.95);
+  
+  /* Taille légèrement plus grande */
+  font-size: 1.2rem;
+  
+  /* Espacement au-dessus du titre */
+  margin-top: 10px;
+  
+  /* Gras pour le contraste */
+  font-weight: 600;
+  
+  /* Texte en majuscules pour l'affirmation */
+  text-transform: uppercase;
+  
+  /* Espacement supplémentaire entre les lettres */
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   GRILLE D'UTILISATEURS - .users-grid
+   ========================================== */
+
+/* Grille responsive pour les cartes utilisateur */
+.users-grid {
+  /* Grille CSS avec colonnes automatiques et largeur minimale */
+  display: grid;
+  
+  /* Crée automatiquement des colonnes de 350px minimum */
+  /* auto-fill remplit les colonnes manquantes */
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  
+  /* Espacement entre les cartes */
+  gap: 30px;
+  
+  /* Largeur maximale pour ne pas être trop large */
+  max-width: 1400px;
+  
+  /* Centre la grille horizontalement */
+  margin: 0 auto;
+}
+
+/* ==========================================
+   CARTES UTILISATEUR - .user-card
+   ========================================== */
+
+/* Conteneur pour une seule carte utilisateur */
+.user-card {
+  /* Fond blanc pour contraste avec le gradient */
+  background: white;
+  
+  /* Coins arrondis pour un look moderne */
+  border-radius: 20px;
+  
+  /* Ombre pour la profondeur */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  
+  /* Masque le contenu qui dépasse les limites */
+  overflow: hidden;
+  
+  /* Transitions fluides pour les interactions */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* Animation d'apparition du bas */
+  animation: fadeInUp 0.6s ease-in;
+  
+  /* Bordure transparente pour gradient border */
+  border: 3px solid transparent;
+  
+  /* Permet le gradient sur la bordure */
+  background-clip: padding-box;
+  
+  /* Position relative pour le pseudo-élément */
+  position: relative;
+}
+
+/* Bordure dégradée (créée avec ::before) */
+.user-card::before {
+  /* Crée le contenu */
+  content: '';
+  
+  /* Position absolue pour couvrir toute la carte */
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  
+  /* Dégradé féministe pour la bordure */
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+  
+  /* Arrondir les coins pour correspondre à la carte */
+  border-radius: 20px;
+  
+  /* Placer derrière le contenu */
+  z-index: -1;
+}
+
+/* Effet au survol de la carte */
+.user-card:hover {
+  /* Soulever et agrandir légèrement la carte */
+  transform: translateY(-15px) scale(1.02);
+  
+  /* Ombre plus importante au survol */
+  box-shadow: 0 25px 60px rgba(255, 107, 157, 0.3);
+}
+
+/* ==========================================
+   SECTION AVATAR - .avatar-section
+   ========================================== */
+
+/* Section contenant l'avatar et l'ID */
+.avatar-section {
+  /* Gradient féministe pour le fond */
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  
+  /* Espacement interne */
+  padding: 30px 20px 20px 20px;
+  
+  /* Flexbox pour aligner les éléments */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  
+  /* Position relative pour le pseudo-élément */
+  position: relative;
+}
+
+/* Symbole féminin au coin (pseudo-élément ::after) */
+.avatar-section::after {
+  /* Affiche le symbole féminin */
+  content: '♀';
+  
+  /* Positionné au coin supérieur droit */
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  
+  /* Taille visible */
+  font-size: 1.5rem;
+  
+  /* Semi-transparent pour plus de subtilité */
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Avatar circulaire avec initiales */
+.avatar {
+  /* Cercle parfait */
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  
+  /* Centrer le texte */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Taille et style du texte */
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: white;
+  
+  /* Ombre pour la profondeur */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  
+  /* Dégradé pour l'avatar */
+  background: linear-gradient(135deg, #ff8fb3 0%, #e94a8f 100%);
+  
+  /* Bordure blanche pour le contraste */
+  border: 4px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Numéro d'ID de l'utilisateur */
+.user-id {
+  /* Fond semi-transparent blanc */
+  background: rgba(255, 255, 255, 0.25);
+  
+  /* Espacement du contenu */
+  padding: 8px 14px;
+  
+  /* Coins arrondis pour un badge */
+  border-radius: 25px;
+  
+  /* Style du texte */
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  /* Bordure légère pour plus de définition */
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================
+   SECTION HEADER - .user-header
+   ========================================== */
+
+/* En-tête avec nom et pseudo */
+.user-header {
+  /* Espacement interne */
+  padding: 18px 20px 12px 20px;
+  
+  /* Bordure rose pour la séparation */
+  border-bottom: 3px solid #ff6b9d;
+}
+
+/* Nom complet en h2 */
+.user-header h2 {
+  /* Pas d'espacement par défaut */
+  margin: 0;
+  
+  /* Taille lisible */
+  font-size: 1.5rem;
+  
+  /* Couleur bordeaux pour l'harmonie */
+  color: #c44569;
+  
+  /* Très gras */
+  font-weight: 800;
+}
+
+/* Nom d'utilisateur avec @ */
+.username {
+  /* Pas d'espacement */
+  margin: 5px 0 0 0;
+  
+  /* Couleur rose pour l'uniformité */
+  color: #ff6b9d;
+  
+  /* Petit et gras */
+  font-size: 0.95rem;
+  font-weight: 600;
+  
+  /* En majuscules */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   SECTION CONTENU - .user-content
+   ========================================== */
+
+/* Conteneur principal du contenu */
+.user-content {
+  /* Espacement interne */
+  padding: 22px;
+}
+
+/* Élément d'information avec icône */
+.info-item {
+  /* Flexbox pour aligner icône et texte */
+  display: flex;
+  gap: 15px;
+  
+  /* Espacement entre les éléments */
+  margin-bottom: 18px;
+  
+  /* Aligner au top pour les longs textes */
+  align-items: flex-start;
+}
+
+/* Pas d'espacement pour le dernier élément */
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Icône emoji */
+.icon {
+  /* Taille visible */
+  font-size: 1.8rem;
+  
+  /* Affichage en bloc */
+  display: inline-block;
+  
+  /* Largeur minimum pour l'alignement */
+  min-width: 30px;
+  
+  /* Centrer l'icône */
+  text-align: center;
+  
+  /* Ombre légère */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Paragraphes d'information */
+.info-item p {
+  /* Pas d'espacement par défaut */
+  margin: 0;
+  
+  /* Couleur sombre pour la lisibilité */
+  color: #333;
+  
+  /* Taille normale */
+  font-size: 0.95rem;
+  
+  /* Ligne bien espacée */
+  line-height: 1.5;
+}
+
+/* Étiquettes (labels) en gras */
+.info-item strong {
+  /* Couleur rose féministe */
+  color: #ff6b9d;
+  
+  /* Très gras */
+  font-weight: 800;
+  
+  /* Afficher sur sa propre ligne */
+  display: block;
+  
+  /* Plus petit que le contenu */
+  font-size: 0.85rem;
+  
+  /* Espacement en bas pour séparer du contenu */
+  margin-bottom: 4px;
+  
+  /* En majuscules */
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Liens hypertexte */
+.info-item a {
+  /* Couleur bordeaux */
+  color: #c44569;
+  
+  /* Pas de soulignement par défaut */
+  text-decoration: none;
+  
+  /* Bordure animée au survol */
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  
+  /* Casser les longs mots */
+  word-break: break-word;
+  
+  /* Gras pour le contraste */
+  font-weight: 600;
+}
+
+/* Effet au survol des liens */
+.info-item a:hover {
+  /* Soulignement rose au survol */
+  border-bottom-color: #ff6b9d;
+  
+  /* Changer la couleur au survol */
+  color: #ff6b9d;
+}
+
+/* ==========================================
+   ÉTATS DE CHARGEMENT ET D'ERREUR
+   ========================================== */
+
+/* Conteneur d'état de chargement */
+.loading {
+  /* Centrer le contenu */
+  text-align: center;
+  padding: 40px;
+  font-size: 1.3rem;
+  color: white;
+  
+  /* Couvrir tout l'écran */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  /* Même gradient que le conteneur principal */
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+}
+
+/* Spinner de chargement animé */
+.spinner {
+  /* Cercle pour l'animation */
+  width: 60px;
+  height: 60px;
+  
+  /* Bordure grise semi-transparente */
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  
+  /* Bordure blanche au top pour l'effet de rotation */
+  border-top: 5px solid white;
+  
+  /* Cercle parfait */
+  border-radius: 50%;
+  
+  /* Animation de rotation */
+  animation: spin 1.5s linear infinite;
+  
+  /* Espacement en bas */
+  margin-bottom: 20px;
+  
+  /* Ombre pour la profondeur */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Animation de rotation du spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Paragraphe dans le loading */
+.loading p {
+  /* Gras et en majuscules */
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Conteneur d'erreur */
+.error {
+  /* Centrer le contenu */
+  text-align: center;
+  padding: 40px;
+  font-size: 1.3rem;
+  color: white;
+  
+  /* Couvrir tout l'écran */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Gradient dégradé pour indiquer l'erreur */
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  
+  /* Gras */
+  font-weight: 600;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+/* Animation d'apparition du haut */
+@keyframes fadeInDown {
+  from {
+    /* Transparent et décalé vers le haut */
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    /* Visible et à la position finale */
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation d'apparition du bas */
+@keyframes fadeInUp {
+  from {
+    /* Transparent et décalé vers le bas */
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    /* Visible et à la position finale */
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+   ========================================== */
+
+/* Styles pour les écrans petits (max 768px) */
+@media (max-width: 768px) {
+  /* Grille en une seule colonne sur mobile */
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Réduire la taille du titre */
+  .user-list-container h1 {
+    font-size: 2.2rem;
+  }
+
+  /* Avatar plus petit */
+  .avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+
+  /* Avatar en colonne sur mobile */
+  .avatar-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Informations en colonne */
+  .info-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Titre de la carte légèrement plus petit */
+  .user-header h2 {
+    font-size: 1.3rem;
+  }
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeInDown 0.6s ease-in;
+}
+
+.user-list-container h1 {
+  color: white;
+  font-size: 3rem;
+  margin: 0;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.user-count {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.user-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease-in;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.user-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.user-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(255, 107, 157, 0.3);
+}
+
+.avatar-section {
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  padding: 30px 20px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.avatar-section::after {
+  content: '♀';
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #ff8fb3 0%, #e94a8f 100%);
+  border: 4px solid rgba(255, 255, 255, 0.8);
+}
+
+.user-id {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.user-header {
+  padding: 18px 20px 12px 20px;
+  border-bottom: 3px solid #ff6b9d;
+}
+
+.user-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #c44569;
+  font-weight: 800;
+}
+
+.username {
+  margin: 5px 0 0 0;
+  color: #ff6b9d;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-content {
+  padding: 22px;
+}
+
+.info-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.icon {
+  font-size: 1.8rem;
+  display: inline-block;
+  min-width: 30px;
+  text-align: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.info-item p {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.info-item strong {
+  color: #ff6b9d;
+  font-weight: 800;
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.info-item a {
+  color: #c44569;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  word-break: break-word;
+  font-weight: 600;
+}
+
+.info-item a:hover {
+  border-bottom-color: #ff6b9d;
+  color: #ff6b9d;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.3rem;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid white;
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading p {
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.3rem;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  font-weight: 600;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-list-container h1 {
+    font-size: 2.2rem;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+
+  .avatar-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .user-header h2 {
+    font-size: 1.3rem;
+  }
+}
